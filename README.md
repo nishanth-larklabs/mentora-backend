@@ -84,3 +84,10 @@ All endpoints (except public ones) expect a valid JWT token in the `Authorizatio
   * Body: `{ "text": "A long text to summarize..." }` (Min: 50 chars, Max: 10,000 chars).
   * Returns: `{ "summary": "...", "model": "gemini-2.5-flash" }`
   * Errors: Returns 400 for bad input, 413 for payload too large, and 502 for upstream LLM provider failures.
+
+#### Testing the LLM Endpoint
+```bash
+curl -X POST http://localhost:3000/llm/summarize \
+  -H "Content-Type: application/json" \
+  -d '{"text": "A mentor is a person who gives a younger or less experienced person help and advice over a period of time, especially at work or school. Effective mentoring involves providing guidance, support, and constructive feedback to help the mentee develop their skills and reach their full potential. Mentors often share their own experiences and insights to help mentees navigate challenges and make informed decisions about their education and career paths."}'
+```
