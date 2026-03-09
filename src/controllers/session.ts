@@ -7,7 +7,7 @@ export const createSession = async (req: Request, res: Response, next: NextFunct
     const { lessonId, date, topic, summary } = req.body;
 
     const session = await container.sessionService.createSession(mentorId, lessonId, date, topic, summary);
-    res.status(201).json({ success: true, data: session });
+    res.status(201).json({ success: true, message: 'Session created successfully', data: session });
   } catch (error: any) {
     if (error.message === 'Lesson not found or you are not the mentor') {
       return res.status(403).json({ success: false, error: error.message });
@@ -24,7 +24,7 @@ export const getSessions = async (req: Request, res: Response, next: NextFunctio
     }
 
     const sessions = await container.sessionService.getSessions(lessonId);
-    res.json({ success: true, data: sessions });
+    res.json({ success: true, message: 'Sessions retrieved successfully', data: sessions });
   } catch (error) {
     next(error);
   }
@@ -40,7 +40,7 @@ export const joinSession = async (req: Request, res: Response, next: NextFunctio
     }
 
     const attendance = await container.sessionService.joinSession(sessionId, studentId);
-    res.status(201).json({ success: true, data: attendance });
+    res.status(201).json({ success: true, message: 'Session joined successfully', data: attendance });
   } catch (error: any) {
     if (error.message === 'Session not found') {
       return res.status(404).json({ success: false, error: error.message });

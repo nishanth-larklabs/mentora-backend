@@ -13,6 +13,7 @@ export const summarizeText = async (req: Request, res: Response, next: NextFunct
 
     res.json({
       success: true,
+      message: 'Text summarized successfully',
       data: {
         summary,
         model: 'gemini-2.5-flash',
